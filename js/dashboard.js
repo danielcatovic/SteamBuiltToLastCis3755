@@ -3,9 +3,10 @@ function initDashboard(containerSelector) {
   container.html("");
   container.style("display", "block").style("border", "none").style("height", "auto");
 
-  // Hide any legacy static controls in index.html
+  // Hides HTML controls so D3 manages all filter state cleanly
   d3.select("#page-6 .controls").style("display", "none");
 
+  // Central filter & selection state
   const state = {
     genre: "All",
     multiplayer: false,
@@ -17,7 +18,7 @@ function initDashboard(containerSelector) {
   let allData = [];
   let updateDashboard = () => {};
 
-  // 1. Filter Controls Bar
+  // Filter Controls Bar 
   const controls = container
     .append("div")
     .style("display", "flex")
@@ -40,13 +41,14 @@ function initDashboard(containerSelector) {
     .style("border-radius", "3px")
     .style("cursor", "pointer");
 
+  // Builds interactive toggle checkboxes for each main feature
   const featureDefs = [
     { key: "multiplayer", label: "Multiplayer" },
     { key: "moddable", label: "Mod Support" },
     { key: "freetoplay", label: "Free-to-Play" }
   ];
 
-  featureDefs.forEach(feat => {
+  featureDefs.forEach(feat => { // CSS styling based of steam + style.css
     const lbl = controls
       .append("label")
       .style("display", "inline-flex")
@@ -72,7 +74,7 @@ function initDashboard(containerSelector) {
     lbl.append("span").text(feat.label);
   });
 
-  // 2. Two-Column Layout: Left Scatter SVG + Right Game Inspector Card
+  // Two-Column Layout, Left Scatter SVG + Right Inspector Card 
   const layout = container
     .append("div")
     .style("display", "grid")
@@ -106,10 +108,12 @@ function initDashboard(containerSelector) {
     .style("flex-direction", "column")
     .style("justify-content", "space-between");
 
+  // genre color encoding matching page 4's line chart
   const colorScale = d3.scaleOrdinal()
     .domain(["Strategy", "Simulation", "RPG", "Action", "Adventure", "Indie"])
     .range(["#66c0f4", "#a4d007", "#e5a93b", "#ff6b6b", "#b388ff", "#4dd0e1"]);
 
+  // Hover tooltip
   const tooltip = d3.select("body")
     .append("div")
     .style("position", "absolute")
@@ -122,14 +126,16 @@ function initDashboard(containerSelector) {
     .style("pointer-events", "none")
     .style("opacity", 0);
 
+  // Load Cleaned Game Dashboard Dataset 
   d3.csv("data/clean/steam_games_dashboard.csv", d3.autoType).then(data => {
     allData = data;
 
-    // Compute Retention Ratio (%) = (avg_players / peak_players) * 100
+    // Derive Player Retention Ratio (%) = (Avg Concurrent Players / Peak Concurrent Players) * 100
     allData.forEach(d => {
       d.stickiness_pct = +((d.avg_players / d.peak_players) * 100).toFixed(1);
     });
 
+    // Populates Genre dropdown options
     const genres = ["All", ...colorScale.domain()];
     genreSelect
       .selectAll("option")
@@ -143,13 +149,19 @@ function initDashboard(containerSelector) {
       updateDashboard();
     });
 
-    // Scales: X = Player Retention Ratio (%), Y = Peak Players (Log), R = Avg Players
+    // Scales:
+    // X = Linear Retention Ratio (%)
+    // Y = Logarithmic Peak Concurrent Players (prevents high-peak outliers from compressing smaller titles)
+    // R = Square-root bubble radius proportional to Average Concurrent Players
+    // After googling and looking up resources, these were the easiest to do for this chart
+
     const xScale = d3.scaleLinear().domain([0, 62]).range([0, width]);
     const yScale = d3.scaleLog().domain([300, 150000]).range([height, 0]);
     const rScale = d3.scaleSqrt()
       .domain([200, d3.max(allData, d => d.avg_players)])
       .range([5, 19]);
 
+    // Renders background gridlines and axes
     svg.append("g")
       .call(d3.axisLeft(yScale).ticks(5, "~s").tickSize(-width).tickFormat(""))
       .call(g => g.select(".domain").remove())
@@ -164,6 +176,7 @@ function initDashboard(containerSelector) {
       .style("color", "#8f98a0")
       .call(d3.axisLeft(yScale).ticks(5, "~s"));
 
+    // Axis titles
     svg.append("text")
       .attr("x", width / 2)
       .attr("y", height + 36)
@@ -183,6 +196,7 @@ function initDashboard(containerSelector) {
 
     const bubblesGroup = svg.append("g");
 
+    // Renders the right-hand selected Game Stats card with progress bars and feature badges.
     function renderDetailCard(game, matchCount) {
       detailPanel.html("");
       if (!game) {
@@ -190,7 +204,7 @@ function initDashboard(containerSelector) {
           .style("color", "#8f98a0")
           .style("margin", "auto")
           .style("text-align", "center")
-          .html("No games match all selected filters.<br/><small>Try unchecking one of the feature filters.</small>");
+          .html("No games match all selected filters.<br/><small>Try unchecking one of the feature filters.</small>"); // anti error just in case
         return;
       }
 
@@ -219,6 +233,7 @@ function initDashboard(containerSelector) {
         .style("font-weight", "bold")
         .text(game.primary_genre);
 
+      // Visual metric progress bars
       const barsWrap = detailPanel.append("div").style("margin", "12px 0");
       const metrics = [
         { label: "Retention Ratio", val: `${game.stickiness_pct}%`, pct: Math.min((game.stickiness_pct / 60) * 100, 100), color: "#66c0f4" },
@@ -236,6 +251,7 @@ function initDashboard(containerSelector) {
         track.append("div").style("width", `${m.pct}%`).style("height", "100%").style("background", m.color).style("border-radius", "3px");
       });
 
+      // Features status pills
       const tagsRow = detailPanel.append("div").style("display", "flex").style("flex-wrap", "wrap").style("gap", "6px");
       const badges = [
         { active: game.multiplayer === 1, text: "Multiplayer" },
@@ -255,6 +271,9 @@ function initDashboard(containerSelector) {
       });
     }
 
+    /**
+     * Filters the dataset against active controls and updates bubbles + inspector card smoothly.
+     */
     updateDashboard = function () {
       const filtered = allData.filter(d => {
         if (state.genre !== "All" && d.primary_genre !== state.genre) return false;
@@ -264,11 +283,13 @@ function initDashboard(containerSelector) {
         return true;
       });
 
+      // Defaults to the first matching game if the previously selected game was outed
       if (!state.selectedGame || !filtered.some(d => d.appid === state.selectedGame.appid)) {
         state.selectedGame = filtered[0] || null;
       }
       renderDetailCard(state.selectedGame, filtered.length);
 
+      // Keyed data join by Steam AppID so transitions track individual games accurately
       const circles = bubblesGroup
         .selectAll(".game-bubble")
         .data(filtered, d => d.appid);
@@ -292,6 +313,7 @@ function initDashboard(containerSelector) {
 
       const merged = entered.merge(circles);
 
+      // Hover and click interactions
       merged
         .on("mouseover", function (event, d) {
           d3.select(this).attr("fill-opacity", 1).attr("stroke", "#ffffff");
@@ -318,6 +340,7 @@ function initDashboard(containerSelector) {
           updateDashboard();
         });
 
+      // Animates bubble positions, rad, and selected highlight ring
       merged
         .interrupt()
         .transition()
@@ -328,7 +351,7 @@ function initDashboard(containerSelector) {
         .attr("stroke", d => (state.selectedGame && d.appid === state.selectedGame.appid ? "#ffffff" : "#111923"))
         .attr("stroke-width", d => (state.selectedGame && d.appid === state.selectedGame.appid ? 2.5 : 1.2));
     };
-
+    // final render
     updateDashboard();
   });
 }
