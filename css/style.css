@@ -1,3 +1,9 @@
+/* 
+Main Idea of styling is to closely match Steam's styling, the dark blue/light blue layout allows it to be easy on the eyes
+alongside still having very high contrast for all related graphs and so forth. Also all styling made in other areas, especially
+in d3 charts, also closely follow what steam looks like. As it fits the thematics of the project design.
+*/
+
 * {
   box-sizing: border-box;
   margin: 0;
