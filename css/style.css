@@ -124,3 +124,27 @@ a:hover {
   background: #66c0f4;
   transform: scale(1.4);
 }
+/* Added special styling for the insights page, as it's usually the most important */
+
+#page-7 ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+#page-7 li {
+  background: rgba(17, 25, 35, 0.9);
+  border-left: 4px solid #66c0f4;
+  border-radius: 4px;
+  padding: 14px 18px;
+  line-height: 1.55;
+  color: #c7d5e0;
+}
+
+#page-7 li strong {
+  color: #ffffff;
+}
