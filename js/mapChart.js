@@ -1,11 +1,13 @@
 function initMapChart(containerSelector) {
+  // Selects the target container
   const container = d3.select(containerSelector);
   container.html("");
   container.style("display", "block").style("border", "none").style("height", "auto");
 
-  // 1. Interactive Metric Toggle Controls (Pure D3)
-  let activeMetric = "peak_gbps"; // "peak_gbps" | "current_gbps"
+  // Track which bandwidth metric is currently displayed 
+  let activeMetric = "peak_gbps";
 
+  // Configuration object storing display labels, CSV share columns, and color scale domains for each mode
   const metricMeta = {
     peak_gbps: {
       label: "Peak Bandwidth Capacity (Max Regional Activity)",
@@ -19,6 +21,7 @@ function initMapChart(containerSelector) {
     }
   };
 
+  // Interactive Metric Toggle Controls 
   const controlBar = container
     .append("div")
     .style("display", "flex")
@@ -26,13 +29,14 @@ function initMapChart(containerSelector) {
     .style("gap", "10px")
     .style("margin-bottom", "10px");
 
+  // Bind button definitions to D3 elements to toggle between 24h Peak and Live Snapshot
   const buttons = controlBar
     .selectAll("button")
     .data([
       { key: "peak_gbps", text: "Peak Activity (24h Max)" },
       { key: "current_gbps", text: "Live Snapshot (Current)" }
     ])
-    .join("button")
+    .join("button")  // Most CSS for each decide has been copy pasted from the original style.css, with any necessary changes needed
     .text(d => d.text)
     .style("padding", "6px 14px")
     .style("font-size", "13px")
@@ -43,10 +47,11 @@ function initMapChart(containerSelector) {
     .style("color", d => (d.key === activeMetric ? "#171a21" : "#c7d5e0"))
     .style("font-weight", d => (d.key === activeMetric ? "bold" : "normal"));
 
-  // 2. Responsive D3 SVG Canvas
+  // SVG Canvas 
   const width = 900;
   const height = 430;
 
+  // Use viewBox so the SVG scales automatically to any screen width
   const svg = container
     .append("svg")
     .attr("viewBox", `0 0 ${width} ${height}`)
@@ -57,11 +62,13 @@ function initMapChart(containerSelector) {
 
   const mapGroup = svg.append("g");
 
-  // 3. Steam-themed D3 Color Scale & Legend
+  // Sequential Color Scale and SVG Gradient Legend 
+  // changes from dark Steam slate (#243b53) to bright Steam blue (#66c0f4) cleanly
   const colorScale = d3.scaleSequential()
     .domain(metricMeta[activeMetric].domain)
     .interpolator(d3.interpolateRgb("#243b53", "#66c0f4"));
 
+  // Define an SVG linear gradient for the color bar legend
   const defs = svg.append("defs");
   const linearGradient = defs.append("linearGradient").attr("id", "steam-legend-grad");
   linearGradient.selectAll("stop")
@@ -73,6 +80,7 @@ function initMapChart(containerSelector) {
     .attr("offset", d => d.offset)
     .attr("stop-color", d => d.color);
 
+  // Positions the legend in the bottom-left corner of the map
   const legend = svg.append("g").attr("transform", `translate(24, ${height - 46})`);
   legend.append("rect")
     .attr("width", 180)
@@ -100,7 +108,7 @@ function initMapChart(containerSelector) {
     .attr("font-size", "10px")
     .text("18.6 Tbps");
 
-  // 4. D3 Tooltip
+  // Floating Hover Tooltip
   const tooltip = d3.select("body")
     .append("div")
     .style("position", "absolute")
@@ -115,7 +123,9 @@ function initMapChart(containerSelector) {
     .style("pointer-events", "none")
     .style("opacity", 0);
 
-  // Map country centroid [lon, lat] to Steam's 8 regions
+  /**
+   * Maps each country's geographic centroid [longitude, latitude] to one of Steam's 8 reporting regions.
+   */
   function classifySteamRegion(feature) {
     const [lon, lat] = d3.geoCentroid(feature);
     if (lat < -10 && lon > 110) return "Oceania";
@@ -129,26 +139,31 @@ function initMapChart(containerSelector) {
     return null;
   }
 
+  // Helper to convert raw Gbps values into readable Tbps or Gbps strings
   function formatBandwidth(gbps) {
     return gbps >= 1000 ? `${(gbps / 1000).toFixed(2)} Tbps` : `${gbps.toFixed(1)} Gbps`;
   }
 
-  // 5. Load World TopoJSON & Cleaned Steam Regional CSV
+  // Loads World Map Geometry and cleaned Regional Bandwidth CSV 
   Promise.all([
     d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"),
     d3.csv("data/clean/steam_regional_activity.csv", d3.autoType)
   ]).then(([world, regionData]) => {
+    // fast lookup map keyed by region name
     const regionLookup = new Map(regionData.map(d => [d.region, d]));
 
+    // Converts topoJSON countries into geoJSON features 
     const countries = topojson.feature(world, world.objects.countries).features
-      .filter(d => d.properties.name !== "Antarctica");
+      .filter(d => d.properties.name !== "Antarctica"); // Removes antarctica to look smoother on the map
 
+    // Fits Natural Earth projection automatically inside the SVG viewport margins
     const projection = d3.geoNaturalEarth1().fitExtent(
       [[20, 15], [width - 20, height - 35]],
       { type: "FeatureCollection", features: countries }
     );
     const path = d3.geoPath().projection(projection);
 
+    // Draw country paths colored by their Steam region's bandwidth
     const countryPaths = mapGroup
       .selectAll("path")
       .data(countries)
@@ -164,7 +179,7 @@ function initMapChart(containerSelector) {
         const regName = classifySteamRegion(d);
         const stats = regionLookup.get(regName);
 
-        // Highlight all countries in the hovered Steam region
+        // Highlights all countries sharing the hovered Steam region and dim other regions
         countryPaths
           .attr("opacity", c => (classifySteamRegion(c) === regName ? 1 : 0.35))
           .attr("stroke", c => (classifySteamRegion(c) === regName ? "#66c0f4" : "#111923"));
@@ -188,23 +203,27 @@ function initMapChart(containerSelector) {
           .style("top", `${event.pageY - 32}px`);
       })
       .on("mouseout", () => {
+        // Restores full opacity across all regions when mouse exit
         countryPaths.attr("opacity", 1).attr("stroke", "#111923");
         tooltip.style("opacity", 0);
       });
 
-    // Update map colors smoothly when switching Peak vs. Live Snapshot
+    // Toggle Button Click Handler 
     buttons.on("click", function (event, btn) {
       activeMetric = btn.key;
       colorScale.domain(metricMeta[activeMetric].domain);
 
+      // Updates active button styling
       buttons
         .style("background", d => (d.key === activeMetric ? "#66c0f4" : "#171a21"))
         .style("color", d => (d.key === activeMetric ? "#171a21" : "#c7d5e0"))
         .style("font-weight", d => (d.key === activeMetric ? "bold" : "normal"));
 
+      // Updates legend labels
       legendTitle.text(metricMeta[activeMetric].label);
       legendMaxText.text(activeMetric === "peak_gbps" ? "18.6 Tbps" : "10.5 Tbps");
 
+      // smooth transition map fill colors over 600ms
       countryPaths
         .transition()
         .duration(600)
