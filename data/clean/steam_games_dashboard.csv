@@ -1,0 +1,49 @@
+appid,name,primary_genre,avg_players,peak_players,active_months,retention_pct,multiplayer,moddable,singleplayer,freetoplay
+233860,Kenshi,Action,2883.6,10579,28,250.0,0,0,1,0
+611500,Quake Champions,Action,997.1,17213,5,138.8,1,0,1,1
+489520,Minion Masters,Action,892.7,9722,14,250.0,1,0,1,1
+228380,Next Car Game: Wreckfest,Action,505.2,3850,18,250.0,1,0,1,0
+307690,Sleeping Dogs: Definitive Edition,Action,501.4,3287,27,159.1,1,0,1,0
+527430,"Warhammer 40,000: Inquisitor - Martyr",Action,480.6,9662,1,250.0,1,0,1,0
+362890,Black Mesa,Action,472.0,7100,6,246.7,1,0,1,0
+215830,Closers,Action,459.1,2079,29,18.0,1,0,1,1
+365450,Hacknet,Indie,414.3,124523,0,250.0,1,0,1,0
+568220,Lobotomy Corporation,Indie,381.8,2004,29,250.0,0,0,1,0
+690510,Black Survival,Indie,360.9,1706,33,184.7,1,0,0,1
+418240,Shadow Tactics: Blades of the Shogun,Indie,343.3,4595,6,142.6,0,0,1,0
+253250,Stonehearth,Indie,308.0,1623,33,142.5,1,0,1,0
+239350,Spelunky,Indie,300.2,1160,33,74.0,1,0,1,0
+239820,Game Dev Tycoon,Indie,296.1,4026,4,59.2,0,1,1,0
+282800,100% Orange Juice,Indie,294.2,3858,4,123.3,1,0,1,0
+527230,For The King,Adventure,707.0,9625,5,250.0,1,0,0,0
+644560,Mirror,Adventure,577.9,7565,7,250.0,0,0,1,0
+253230,A Hat in Time,Adventure,421.4,7238,2,88.5,1,1,1,0
+313120,Stranded Deep,Adventure,398.3,1727,33,196.2,1,0,1,0
+413420,Danganronpa 2: Goodbye Despair,Adventure,347.0,1306,33,186.1,0,0,1,0
+600750,Star Trek Timelines,Adventure,325.6,782,33,65.5,1,0,0,1
+239030,"Papers, Please",Adventure,316.8,3453,8,92.8,0,0,1,0
+413410,Danganronpa: Trigger Happy Havoc,Adventure,313.1,3351,11,145.3,0,0,1,0
+644930,They Are Billions,Strategy,3080.8,22260,24,32.6,0,0,1,0
+544730,Catan Universe,Strategy,575.2,7219,6,250.0,0,0,0,1
+298050,Master of Orion,Strategy,363.3,1089,33,113.0,1,0,1,0
+56400,"Warhammer 40,000: Dawn of War II - Retribution",Strategy,321.5,1083,33,134.5,1,0,1,0
+17480,Command and Conquer: Red Alert 3,Strategy,311.2,959,33,131.8,1,0,1,0
+40100,Supreme Commander 2,Strategy,303.1,894,33,121.4,1,0,1,0
+78000,Bejeweled 3,Strategy,285.0,489,33,129.3,0,0,1,0
+4580,"Warhammer 40,000: Dawn of War - Dark Crusade",Strategy,264.3,676,33,147.2,1,0,1,0
+257350,Baldur's Gate II: Enhanced Edition,RPG,459.1,1474,33,157.4,1,0,1,0
+234330,Marvel Puzzle Quest,RPG,393.2,789,33,77.6,1,0,1,1
+312060,FINAL FANTASY XIV Online Free Trial,RPG,292.3,1373,33,132.6,1,0,0,1
+39150,FINAL FANTASY VIII,RPG,287.4,1143,33,54.2,0,0,1,0
+321960,Might & Magic Heroes VII,RPG,268.1,1445,33,147.1,1,0,1,0
+205710,EverQuest Free-to-Play,RPG,262.9,980,33,156.8,1,0,0,1
+292120,FINAL FANTASY XIII,RPG,261.0,1120,33,118.5,0,0,1,0
+24980,Mass Effect 2,RPG,258.0,956,33,98.1,0,0,1,0
+223750,DCS World,Simulation,598.0,2894,30,250.0,1,0,1,1
+552100,Brick Rigs,Simulation,483.7,1520,33,232.1,1,0,1,0
+436150,Governor of Poker 3,Simulation,479.5,1558,33,214.3,1,0,0,1
+24780,SimCity 4 Deluxe,Simulation,400.5,1112,33,111.8,1,1,1,0
+493900,Dungeons 3,Simulation,311.0,2846,18,70.2,1,0,0,0
+301120,Eastside Hockey Manager,Simulation,267.1,626,33,88.4,0,0,1,0
+285310,RollerCoaster Tycoon: Deluxe,Simulation,265.6,1215,33,148.9,1,0,1,0
+312450,Order of Battle: World War II,Simulation,263.2,2171,27,108.6,1,1,1,1

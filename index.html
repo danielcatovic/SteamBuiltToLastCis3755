@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Built To Last: Steam Player Counts</title>
+
+    <!-- CSS for slide-by-slide scrollytelling -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div id="fullpage">
+
+        <!-- Title Card -->
+        <div class="section" id="page-1">
+            <div class="content">
+                <h1>Built To Last</h1>
+                <h3>What Makes a Game Stay Popular for Years</h3>
+                <p class="scroll-hint">Scroll down to explore ↓</p>
+            </div>
+        </div>
+
+        <!-- Hook & Background -->
+        <div class="section" id="page-2">
+            <div class="content">
+                <h2>The Challenge of Longevity</h2>
+                <p>
+                    Do some genres of games maintain players better than others? Does allowing multiplayer,
+                    receiving updates, or having mods affect how long a game stays popular? When a new game is
+                    released it may have a lot of players, but the challenge for game developers is how to keep
+                    those players coming back. By looking at data from Steam we can see how well different games
+                    do over time and try to figure out what characteristics help a game stick around.
+                </p>
+            </div>
+        </div>
+
+        <!-- Global Reach (Map Placeholder for now) -->
+        <div class="section" id="page-3">
+            <div class="content">
+                <h2>Steam’s Global Reach</h2>
+                <p>
+                    Steam is one of the largest PC gaming platforms in the world, making its player base ideal
+                    for tracking gaming trends (excluding console and non-Steam PC platforms).
+                </p>
+                <div id="vis-map" class="vis-container">[D3 Global Map Placeholder]</div>
+            </div>
+        </div>
+
+        <!-- Genre Trends Over Time -->
+        <div class="section" id="page-4">
+            <div class="content">
+                <h2>Genre Popularity Over the Years</h2>
+                <p>
+                    Some genres continue to attract new players, while others maintain a steady base or decline
+                    due to new releases and shifting player preferences.
+                </p>
+                <div id="vis-genres" class="vis-container">[D3 Genre Bar/Line Chart Placeholder]</div>
+            </div>
+        </div>
+
+        <!-- Main Insight Setup -->
+        <div class="section" id="page-5">
+            <div class="content">
+                <h2>What Separates Top Leaders From the Rest?</h2>
+                <p>
+                    Even within the same genre, features such as multiplayer modes, regular content updates,
+                    and active modding communities give players reasons to return long after launch.
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Interactive Dashboard -->
+        <div class="section" id="page-6">
+            <div class="content">
+                <h2>Genre & Feature Explorer</h2>
+                <div class="controls">
+                    <label for="genre-select">Filter Genre:</label>
+                    <select id="genre-select">
+                        <option value="all">All Genres</option>
+                    </select>
+                </div>
+                <div id="vis-dashboard" class="vis-container">[D3 Interactive Dashboard Placeholder]</div>
+            </div>
+        </div>
+
+        <!-- Key Takeaways / Actionable Insights -->
+        <div class="section" id="page-7">
+            <div class="content">
+                <h2>Key Takeaways</h2>
+                <ul>
+                    <li><strong>Insight 1:</strong> Placeholder for retention finding.</li>
+                    <li><strong>Insight 2:</strong> Placeholder for multiplayer/modding impact.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Authors & Data Sources -->
+        <div class="section" id="page-8">
+            <div class="content">
+                <h2>Authors & Data Sources</h2>
+                <p><strong>Team:</strong> Daniel, Yastene, Timmy</p>
+                <ul>
+                    <li><a href="https://doi.org/10.17632/ycy3sy3vj2.1" target="_blank">Steam Games Player Count History
+                            (2017–2020)</a></li>
+                    <li><a href="https://steamdb.info/" target="_blank">SteamDB</a></li>
+                    <li><a href="https://www.kaggle.com/nikdavis/steam-store-games" target="_blank">Steam Store Games
+                            (Kaggle)</a></li>
+                    <li><a href="https://ragequit.gg/steam-charts/data/" target="_blank">RageQuit Steam Data</a></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.js"></script>
+
+    <!-- Chart + App Scripts -->
+    <script src="js/mapChart.js"></script>
+    <script src="js/genreChart.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script src="https://unpkg.com/topojson-client@3"></script>
+</body>
+
+</html>

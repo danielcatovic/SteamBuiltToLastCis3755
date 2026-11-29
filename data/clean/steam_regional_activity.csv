@@ -1,0 +1,9 @@
+region,current_gbps,peak_gbps,current_share_pct,peak_share_pct,peak_to_current_ratio
+Asia,6400.0,18600.0,27.11,36.88,2.91
+Europe,2400.0,14700.0,10.17,29.15,6.13
+North America,10500.0,10600.0,44.47,21.02,1.01
+South America,3000.0,4000.0,12.71,7.93,1.33
+Middle East,461.2,1700.0,1.95,3.37,3.69
+Oceania,451.3,834.1,1.91,1.65,1.85
+Africa,83.2,215.5,0.35,0.43,2.59
+Central America,173.2,179.7,0.73,0.36,1.04
