@@ -2,8 +2,10 @@ import os
 import zipfile
 import pandas as pd
 
+# Loads game titles and Free to Play flags (latin-1 handles special symbols)
 info = pd.read_csv("data/raw/applicationInformation.csv", encoding="latin-1")
 
+# Parses ragged genre and tag CSVs into lookup dictionaries keyed by AppID
 genres_map = {}
 with open("data/raw/applicationGenres.csv", "r", encoding="latin-1") as f:
     for line in f:
@@ -21,6 +23,7 @@ with open("data/raw/applicationTags.csv", "r", encoding="latin-1") as f:
 TOP_6 = ["Action", "Indie", "Adventure", "Strategy", "RPG", "Simulation"]
 records = []
 
+# Computes game player metrics and binary feature flags (Multiplayer, Moddable, Singleplayer)
 with zipfile.ZipFile("data/raw/PlayerCountHistoryPart2.zip", "r") as z:
     for name in z.namelist():
         if not name.endswith(".csv"):
@@ -42,6 +45,7 @@ with zipfile.ZipFile("data/raw/PlayerCountHistoryPart2.zip", "r") as z:
             first_y, last_y = y_means.index.min(), y_means.index.max()
             retention = (y_means.loc[last_y] / y_means.loc[first_y] * 100) if y_means.loc[first_y] > 0 else 0
 
+            # Counts months where average players stayed >= 10% of peak (or >= 10 players)
             monthly = df_app.groupby(df_app["Time"].str.slice(0, 7))["Playercount"].mean()
             active_months = int((monthly >= max(10, peak_p * 0.1)).sum())
 
@@ -58,6 +62,8 @@ with zipfile.ZipFile("data/raw/PlayerCountHistoryPart2.zip", "r") as z:
                 "singleplayer": int("Singleplayer" in t_list),
             })
 
+# Merges metadata, strip non-ASCII symbols from titles, and select top 8 games per genre 
+# More could have been added, but the dashboard would have been overloaded with data points, so for easier and more clarity, only top 8 games per genre
 df_res = pd.DataFrame(records).merge(info[["appid", "name", "freetoplay"]], on="appid", how="left").dropna(subset=["name"])
 df_res["name"] = df_res["name"].str.encode("ascii", "ignore").str.decode("ascii").str.strip()
 df_res["freetoplay"] = df_res["freetoplay"].fillna(0).astype(int)
