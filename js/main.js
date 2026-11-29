@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const dots = nav.querySelectorAll("button");
 
-  // 2. Highlight active dot & trigger D3 updates when a slide enters view
+  // Highlight active dot & trigger D3 updates when a slide enters view
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
           const index = Array.from(sections).indexOf(entry.target);
           dots.forEach((d, i) => d.classList.toggle("active", i === index));
 
-          // Optional: trigger D3 animations when specific pages appear
+          // trigger D3 animations when specific pages appear
           if (entry.target.id === "page-4") {
             // e.g., animateGenreChart();
           }
