@@ -2,7 +2,7 @@ import os
 import zipfile
 import pandas as pd
 
-# 1. Parse variable-width applicationGenres.csv
+# Parses ragged/variable-width applicationGenres.csv into normalized pairs
 genre_rows = []
 with open("data/raw/applicationGenres.csv", "r", encoding="utf-8", errors="replace") as f:
     for line in f:
@@ -17,7 +17,8 @@ TOP_6_GENRES = ["Action", "Indie", "Adventure", "Strategy", "RPG", "Simulation"]
 df_genres = df_genres[df_genres["genre"].isin(TOP_6_GENRES)]
 valid_appids = set(df_genres["appid"])
 
-# 2. Aggregate hourly player counts to yearly averages per game (2017-2020)
+# Read each matching game's hourly history directly from the ZIP archive and compute yearly means
+# Said file isn't included in the website files as it's 72 mb, that file will be included directly onto the repo itself
 records = []
 with zipfile.ZipFile("data/raw/PlayerCountHistoryPart2.zip", "r") as z:
     for name in z.namelist():
@@ -36,7 +37,7 @@ with zipfile.ZipFile("data/raw/PlayerCountHistoryPart2.zip", "r") as z:
 
 df_yearly = pd.concat(records, ignore_index=True)
 
-# 3. Merge with Top 6 Genres and export
+# Join yearly game averages with genre tags and aggregate per (year, genre)
 merged = pd.merge(df_yearly, df_genres, on="appid")
 summary = (
     merged.groupby(["year", "genre"])
