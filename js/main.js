@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const container = document.getElementById("fullpage");
   const sections = document.querySelectorAll(".section");
 
-  // 1. Create right-side navigation dots automatically
+  // Create right-side navigation dots automatically
   const nav = document.createElement("div");
   nav.id = "slide-nav";
   sections.forEach((section, index) => {
@@ -27,7 +27,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
           // trigger D3 animations when specific pages appear
           if (entry.target.id === "page-4") {
-            // e.g., animateGenreChart();
           }
         }
       });
@@ -37,7 +36,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   sections.forEach((section) => observer.observe(section));
 
-  // 3. Initialize D3 charts
+  // Initialize D3 charts
   initMapChart("#vis-map");
   initGenreChart("#vis-genres");
   initDashboard("#vis-dashboard");
