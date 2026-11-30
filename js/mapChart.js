@@ -123,9 +123,7 @@ function initMapChart(containerSelector) {
     .style("pointer-events", "none")
     .style("opacity", 0);
 
-  /**
-   * Maps each country's geographic centroid [longitude, latitude] to one of Steam's 8 reporting regions.
-   */
+  // Maps each country's geographic centroid [longitude, latitude] to one of Steam's 8 reporting regions. 
   function classifySteamRegion(feature) {
     const [lon, lat] = d3.geoCentroid(feature);
     if (lat < -10 && lon > 110) return "Oceania";
